@@ -1,0 +1,538 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>MERIDIAN 65 · 子午线 65 — 建筑感客制化机械键盘</title>
+    <meta
+      name="description"
+      content="MERIDIAN 65 建筑感 65% CNC 机械键盘交互式 3D 展示与声学实验室。"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Noto+Sans+SC:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <!-- Minimal Sticky Architectural Navigation -->
+    <header class="site-nav" id="siteNav" data-stage-tone="light">
+      <div class="nav-inner">
+        <a href="#stage" class="brand">
+          <span class="brand-mark" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+              <circle cx="12" cy="12" r="8.5" stroke="currentColor" stroke-width="1.6" />
+              <line x1="2" y1="12" x2="22" y2="12" stroke="currentColor" stroke-width="1.3" />
+              <line x1="12" y1="2" x2="12" y2="22" stroke="currentColor" stroke-width="1.3" />
+              <circle cx="12" cy="12" r="2.2" fill="currentColor" />
+            </svg>
+          </span>
+          <span class="brand-name">MERIDIAN 65</span>
+          <span class="brand-edition">EDITION 01</span>
+        </a>
+
+        <nav class="nav-links" aria-label="主导航">
+          <a href="#stage">3D 舞台</a>
+          <a href="#anatomy">七层结构</a>
+          <a href="#acoustics">声学试听</a>
+          <a href="#craft">精工细节</a>
+          <a href="#specs">规格配置</a>
+        </nav>
+
+        <div class="nav-actions">
+          <button type="button" class="pill-btn" id="autoTypeBtn" title="演示键盘自动输入节奏与声学">
+            <span class="status-dot" id="autoTypeDot"></span>
+            <span id="autoTypeLabel">自动试打</span>
+          </button>
+          <button type="button" class="icon-btn" id="muteBtn" aria-label="切换声音开关" title="声音开关">
+            <svg id="soundOnIcon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+              <path d="M11 5L6 9H2v6h4l5 4V5z" />
+              <path d="M15.54 8.46a5 5 0 0 1 0 7.07" />
+              <path d="M19.07 4.93a10 10 0 0 1 0 14.14" />
+            </svg>
+            <svg id="soundOffIcon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" hidden>
+              <path d="M11 5L6 9H2v6h4l5 4V5z" />
+              <line x1="23" y1="9" x2="17" y2="15" />
+              <line x1="17" y1="9" x2="23" y2="15" />
+            </svg>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- HERO: Full-Viewport Interactive 3D Studio Stage -->
+    <section class="hero-stage" id="stage" data-stage-tone="light">
+      <div class="canvas-mount" id="canvasMount" aria-label="MERIDIAN 65 交互式 3D 模型"></div>
+
+      <!-- Top-Left Editorial Title -->
+      <div class="hero-overlay-top">
+        <div class="hero-title-block">
+          <p class="eyebrow">ATELIER MERIDIAN · CRAFTED BY GEMINI 4 NEON (HIGH)</p>
+          <h1>子午线 65</h1>
+          <p class="hero-lead">
+            以制表级五轴 CNC 铝材与拉丝黄铜配重，雕琢克制比例与沉静温润的每一次敲击。
+          </p>
+        </div>
+
+        <!-- Top-Right Live Telemetry HUD -->
+        <div class="telemetry-panel" aria-live="polite">
+          <div class="telemetry-row">
+            <span class="tele-label">LAST KEY</span>
+            <span class="tele-value" id="hudKey">READY · 敲击试打</span>
+          </div>
+          <div class="telemetry-row">
+            <span class="tele-label">SWITCH</span>
+            <span class="tele-value" id="hudSwitch">琥珀线性 · 45gf</span>
+          </div>
+          <div class="telemetry-row">
+            <span class="tele-label">ENCODER</span>
+            <span class="tele-value" id="hudVolume">VOL 72%</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bottom Interactive Studio Dock -->
+      <div class="studio-dock-wrap">
+        <p class="stage-hint">
+          左键拖拽旋转 360° · 滚轮缩放 · 点击 3D 键帽/旋钮，或直接敲击你的实体键盘实时试打
+        </p>
+
+        <div class="studio-dock" role="region" aria-label="3D 模型控制台">
+          <!-- Colorway Swatches -->
+          <div class="dock-group">
+            <span class="dock-label">饰面配色</span>
+            <div class="swatch-row" id="colorwaySwatches"></div>
+          </div>
+
+          <div class="dock-divider"></div>
+
+          <!-- Camera Angle Presets -->
+          <div class="dock-group">
+            <span class="dock-label">摄影机视角</span>
+            <div class="preset-row" id="cameraPresets">
+              <button type="button" class="chip-btn is-active" data-preset="hero">四分之三</button>
+              <button type="button" class="chip-btn" data-preset="top">俯视配列</button>
+              <button type="button" class="chip-btn" data-preset="side">6.5° 侧颜</button>
+              <button type="button" class="chip-btn" data-preset="weight">底面黄铜</button>
+              <button type="button" class="chip-btn" data-preset="knob">旋钮特写</button>
+            </div>
+          </div>
+
+          <div class="dock-divider"></div>
+
+          <!-- Exploded View & Switch X-Ray -->
+          <div class="dock-group dock-explode">
+            <div class="explode-header">
+              <span class="dock-label">结构爆炸拆解</span>
+              <span class="mono-num" id="explodePercent">0%</span>
+            </div>
+            <div class="explode-controls">
+              <input
+                type="range"
+                id="explodeSlider"
+                min="0"
+                max="100"
+                value="0"
+                aria-label="爆炸拆解程度"
+              />
+              <button type="button" class="chip-btn" id="explodeToggleBtn">拆解</button>
+              <button type="button" class="chip-btn" id="xrayToggleBtn" title="半透明键帽透视内部机械轴体">
+                透视轴体
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 01: Seven-Layer Gasket Structural Anatomy -->
+    <section class="section section-light" id="anatomy">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-index">01 / ARCHITECTURE</span>
+          <h2>七层悬浮 Gasket 声学架构</h2>
+          <p class="section-desc">
+            机械键盘的手感与声音，来自外壳内部精密叠合的七道结构。悬停或点击任意层级查看作用，也可一键在上方 3D 舞台中立体拆解。
+          </p>
+        </div>
+
+        <div class="anatomy-grid">
+          <div class="layer-list" id="layerList"></div>
+
+          <div class="blueprint-card">
+            <div class="blueprint-top">
+              <span class="mono-tag">CROSS-SECTION BLUEPRINT · 6.5°</span>
+              <button type="button" class="text-action-btn" id="inspectExplodedBtn">
+                在 3D 舞台立体拆解 ↗
+              </button>
+            </div>
+
+            <!-- Precision Interactive Cross-Section SVG Diagram -->
+            <div class="blueprint-stage">
+              <svg
+                id="anatomySvg"
+                viewBox="0 0 560 410"
+                fill="none"
+                xmlns="http://www.w3.org/2000/svg"
+                aria-label="Meridian 65 七层结构剖面示意图"
+              >
+                <!-- Architectural grid backdrop -->
+                <defs>
+                  <pattern id="bpGrid" width="28" height="28" patternUnits="userSpaceOnUse">
+                    <path d="M 28 0 L 0 0 0 28" fill="none" stroke="rgba(21,21,19,0.06)" stroke-width="1" />
+                  </pattern>
+                </defs>
+                <rect width="560" height="410" fill="url(#bpGrid)" />
+
+                <!-- Vertical callout guideline -->
+                <line x1="48" y1="32" x2="48" y2="372" stroke="rgba(21,21,19,0.18)" stroke-dasharray="3 4" />
+
+                <!-- Layer 01: Keycaps & Knob -->
+                <g class="bp-layer" data-layer="keycaps">
+                  <text x="20" y="62" class="bp-num">01</text>
+                  <path d="M96 68 L106 42 L152 42 L162 68 Z" class="bp-fill-key" />
+                  <path d="M174 68 L184 42 L230 42 L240 68 Z" class="bp-fill-key" />
+                  <path d="M252 68 L262 42 L308 42 L318 68 Z" class="bp-fill-key" />
+                  <path d="M330 68 L340 42 L416 42 L426 68 Z" class="bp-fill-accent" />
+                  <!-- Rotary Knob -->
+                  <rect x="444" y="34" width="38" height="34" rx="4" class="bp-fill-brass" />
+                  <line x1="452" y1="38" x2="452" y2="64" stroke="rgba(0,0,0,0.28)" stroke-width="1.5" />
+                  <line x1="460" y1="38" x2="460" y2="64" stroke="rgba(0,0,0,0.28)" stroke-width="1.5" />
+                  <line x1="468" y1="38" x2="468" y2="64" stroke="rgba(0,0,0,0.28)" stroke-width="1.5" />
+                  <line x1="476" y1="38" x2="476" y2="64" stroke="rgba(0,0,0,0.28)" stroke-width="1.5" />
+                  <text x="500" y="59" class="bp-label">PBT 键帽</text>
+                </g>
+
+                <!-- Layer 02: CNC Top Bezel -->
+                <g class="bp-layer" data-layer="topCase">
+                  <text x="20" y="114" class="bp-num">02</text>
+                  <path d="M74 96 L88 86 L486 86 L500 96 L500 120 L482 120 L482 104 L92 104 L92 120 L74 120 Z" class="bp-fill-alu" />
+                  <text x="508" y="110" class="bp-label">上盖</text>
+                </g>
+
+                <!-- Layer 03: Switches -->
+                <g class="bp-layer" data-layer="switches">
+                  <text x="20" y="158" class="bp-num">03</text>
+                  <g transform="translate(108, 134)">
+                    <rect x="0" y="10" width="42" height="22" rx="3" class="bp-fill-sw" />
+                    <rect x="14" y="0" width="14" height="12" rx="1.5" class="bp-fill-stem" />
+                    <rect x="78" y="10" width="42" height="22" rx="3" class="bp-fill-sw" />
+                    <rect x="92" y="0" width="14" height="12" rx="1.5" class="bp-fill-stem" />
+                    <rect x="156" y="10" width="42" height="22" rx="3" class="bp-fill-sw" />
+                    <rect x="170" y="0" width="14" height="12" rx="1.5" class="bp-fill-stem" />
+                    <rect x="252" y="10" width="42" height="22" rx="3" class="bp-fill-sw" />
+                    <rect x="266" y="0" width="14" height="12" rx="1.5" class="bp-fill-stem" />
+                  </g>
+                  <text x="500" y="156" class="bp-label">机械轴体</text>
+                </g>
+
+                <!-- Layer 04: Plate + Silicone Gaskets -->
+                <g class="bp-layer" data-layer="plate">
+                  <text x="20" y="206" class="bp-num">04</text>
+                  <rect x="96" y="194" width="382" height="12" rx="2" class="bp-fill-brass" />
+                  <!-- Silicone Gasket Socks on left & right tabs -->
+                  <rect x="78" y="188" width="22" height="24" rx="5" class="bp-fill-gasket" />
+                  <rect x="474" y="188" width="22" height="24" rx="5" class="bp-fill-gasket" />
+                  <text x="504" y="204" class="bp-label">定位板</text>
+                </g>
+
+                <!-- Layer 05: Poron & IXPE Foam -->
+                <g class="bp-layer" data-layer="plateFoam">
+                  <text x="20" y="248" class="bp-num">05</text>
+                  <rect x="104" y="236" width="366" height="14" rx="2" class="bp-fill-foam" />
+                  <line x1="104" y1="243" x2="470" y2="243" stroke="rgba(255,255,255,0.22)" stroke-dasharray="4 4" />
+                  <text x="500" y="247" class="bp-label">声学棉</text>
+                </g>
+
+                <!-- Layer 06: 1.6mm ENIG PCB -->
+                <g class="bp-layer" data-layer="pcb">
+                  <text x="20" y="292" class="bp-num">06</text>
+                  <rect x="100" y="278" width="374" height="14" rx="2" class="bp-fill-pcb" />
+                  <!-- Gold solder pads -->
+                  <rect x="124" y="292" width="16" height="5" fill="#cba55c" />
+                  <rect x="202" y="292" width="16" height="5" fill="#cba55c" />
+                  <rect x="280" y="292" width="16" height="5" fill="#cba55c" />
+                  <rect x="376" y="292" width="16" height="5" fill="#cba55c" />
+                  <text x="500" y="290" class="bp-label">沉金 PCB</text>
+                </g>
+
+                <!-- Layer 07: Bottom Case + Brass Weight -->
+                <g class="bp-layer" data-layer="bottomCase">
+                  <text x="20" y="346" class="bp-num">07</text>
+                  <path d="M74 320 L92 320 L92 342 L482 342 L482 320 L500 320 L500 356 L486 368 L88 368 L74 356 Z" class="bp-fill-alu" />
+                  <!-- Exposed PVD Brass Bottom Weight -->
+                  <rect x="148" y="362" width="278" height="16" rx="2" class="bp-fill-brass" />
+                  <text x="504" y="352" class="bp-label">底壳配重</text>
+                </g>
+              </svg>
+            </div>
+
+            <div class="blueprint-caption" id="blueprintCaption">
+              <strong id="bpTitle">01 · 二色 PBT 阶梯键帽 & 滚花旋钮</strong>
+              <p id="bpDesc">
+                1.6mm 加厚 PBT 材质，微磨砂表面不易打油；右上角独立 CNC 滚花旋钮支持 24 级刻度调音与按压静音。
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 02: Acoustic Studio & Switch Lab -->
+    <section class="section section-dark" id="acoustics">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-index">02 / ACOUSTIC LAB</span>
+          <h2>三款定制轴体 · 实时声学试听</h2>
+          <p class="section-desc">
+            不必凭想象猜测手感与声音。选择任意轴体，观察力行程曲线变化，并直接在右侧试打区敲击或播放预设节奏，实时聆听物理建模合成的轴体声学。
+          </p>
+        </div>
+
+        <div class="acoustic-grid">
+          <!-- Switch Selector Cards -->
+          <div class="switch-selector" id="switchSelector"></div>
+
+          <!-- Force-Travel Curve & Live Typing Studio -->
+          <div class="acoustic-workbench">
+            <div class="curve-panel">
+              <div class="panel-header">
+                <div>
+                  <span class="mono-tag">FORCE–TRAVEL CURVE</span>
+                  <h3 id="curveSwitchName">琥珀线性轴</h3>
+                </div>
+                <div class="curve-metrics">
+                  <div>
+                    <span>触发压力</span>
+                    <strong id="metricActForce">45 gf</strong>
+                  </div>
+                  <div>
+                    <span>触发行程</span>
+                    <strong id="metricActTravel">2.0 mm</strong>
+                  </div>
+                  <div>
+                    <span>总行程</span>
+                    <strong id="metricTotalTravel">3.8 mm</strong>
+                  </div>
+                </div>
+              </div>
+
+              <svg
+                id="forceCurveSvg"
+                viewBox="0 0 480 210"
+                class="force-svg"
+                aria-label="轴体力行程曲线"
+              >
+                <!-- Axes & gridlines -->
+                <g stroke="rgba(255,255,255,0.08)" stroke-width="1">
+                  <line x1="48" y1="30" x2="452" y2="30" />
+                  <line x1="48" y1="70" x2="452" y2="70" />
+                  <line x1="48" y1="110" x2="452" y2="110" />
+                  <line x1="48" y1="150" x2="452" y2="150" />
+                  <line x1="48" y1="180" x2="452" y2="180" stroke="rgba(255,255,255,0.22)" />
+                  <line x1="48" y1="22" x2="48" y2="180" stroke="rgba(255,255,255,0.22)" />
+                  <line x1="149" y1="22" x2="149" y2="180" stroke-dasharray="3 4" />
+                  <line x1="250" y1="22" x2="250" y2="180" stroke-dasharray="3 4" />
+                  <line x1="351" y1="22" x2="351" y2="180" stroke-dasharray="3 4" />
+                  <line x1="452" y1="22" x2="452" y2="180" stroke-dasharray="3 4" />
+                </g>
+                <g fill="rgba(237,234,227,0.52)" font-size="11" font-family="JetBrains Mono, monospace">
+                  <text x="12" y="34">80gf</text>
+                  <text x="12" y="74">60gf</text>
+                  <text x="12" y="114">40gf</text>
+                  <text x="12" y="154">20gf</text>
+                  <text x="44" y="198">0mm</text>
+                  <text x="140" y="198">1.0</text>
+                  <text x="240" y="198">2.0</text>
+                  <text x="340" y="198">3.0</text>
+                  <text x="436" y="198">4.0mm</text>
+                </g>
+
+                <path id="curveArea" d="" fill="url(#curveGrad)" opacity="0.28" />
+                <defs>
+                  <linearGradient id="curveGrad" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#d98a36" id="curveGradStop" />
+                    <stop offset="100%" stop-color="transparent" />
+                  </linearGradient>
+                </defs>
+                <path
+                  id="curveLine"
+                  d=""
+                  fill="none"
+                  stroke="#d98a36"
+                  stroke-width="2.6"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+                <circle id="curveDot" cx="250" cy="90" r="5.5" fill="#d98a36" stroke="#151619" stroke-width="2" />
+                <text id="curveDotLabel" x="260" y="84" fill="#edeae3" font-size="11" font-family="JetBrains Mono, monospace">
+                  触发点
+                </text>
+              </svg>
+            </div>
+
+            <!-- Interactive Typing Sandbox + Live Acoustic Spectrum -->
+            <div class="typing-lab">
+              <div class="typing-lab-head">
+                <span class="mono-tag">LIVE ACOUSTIC SANDBOX</span>
+                <div class="quick-sound-btns">
+                  <button type="button" class="mini-btn" id="testAlphaBtn">试听主字母区</button>
+                  <button type="button" class="mini-btn" id="testSpaceBtn">试听空格大键</button>
+                  <button type="button" class="mini-btn is-accent" id="testPhraseBtn">节奏连打演示</button>
+                </div>
+              </div>
+
+              <textarea
+                id="typingPad"
+                rows="2"
+                placeholder="在这里随意输入文字，或点击上方按钮试听当前轴体的真实敲击节奏与声谱…"
+                spellcheck="false"
+              ></textarea>
+
+              <div class="spectrum-wrap">
+                <canvas id="spectrumCanvas" width="480" height="58" aria-label="实时敲击声学频谱"></canvas>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 03: Craftsmanship Monograph -->
+    <section class="section section-light" id="craft">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-index">03 / CRAFTSMANSHIP</span>
+          <h2>克制的比例，经得起指尖细读</h2>
+          <p class="section-desc">
+            去掉多余的装饰灯带与浮夸棱角，只留下真正服务于手腕角度、声音共鸣与长久抚触的材料工艺。
+          </p>
+        </div>
+
+        <div class="craft-grid">
+          <article class="craft-card">
+            <div class="craft-plate">
+              <svg viewBox="0 0 280 140" fill="none">
+                <path d="M24 102 L68 38 L256 38 L256 54 L80 54 L46 102 Z" fill="#1d1f23" />
+                <path d="M68 38 L80 54" stroke="#c9a35a" stroke-width="2.5" />
+                <line x1="68" y1="22" x2="68" y2="36" stroke="#151513" stroke-width="1" stroke-dasharray="2 2" />
+                <line x1="80" y1="22" x2="80" y2="52" stroke="#151513" stroke-width="1" stroke-dasharray="2 2" />
+                <text x="92" y="30" fill="#151513" font-size="11" font-family="JetBrains Mono, monospace">45° CNC CHAMFER</text>
+                <text x="92" y="96" fill="#6b675f" font-size="11" font-family="JetBrains Mono, monospace">6063-T6 ALUMINUM · 220 GRIT</text>
+              </svg>
+            </div>
+            <span class="mono-tag">01 · CHASSIS</span>
+            <h3>220 目锆砂阳极铝壳</h3>
+            <p>
+              整块 6063-T6 航空铝合金历经 4.5 小时五轴 CNC 切削，表面以细腻锆砂均匀喷砂后氧化，触感温润干爽，不留指印。
+            </p>
+          </article>
+
+          <article class="craft-card">
+            <div class="craft-plate">
+              <svg viewBox="0 0 280 140" fill="none">
+                <rect x="34" y="32" width="212" height="76" rx="4" fill="#c9a35a" fill-opacity="0.22" stroke="#9f7a38" stroke-width="1.5" />
+                <line x1="52" y1="50" x2="108" y2="50" stroke="#9f7a38" stroke-width="1.6" />
+                <line x1="52" y1="64" x2="108" y2="64" stroke="#9f7a38" stroke-width="1.6" />
+                <line x1="52" y1="78" x2="108" y2="78" stroke="#9f7a38" stroke-width="1.6" />
+                <line x1="52" y1="92" x2="108" y2="92" stroke="#9f7a38" stroke-width="1.6" />
+                <line x1="172" y1="50" x2="228" y2="50" stroke="#9f7a38" stroke-width="1.6" />
+                <line x1="172" y1="64" x2="228" y2="64" stroke="#9f7a38" stroke-width="1.6" />
+                <line x1="172" y1="78" x2="228" y2="78" stroke="#9f7a38" stroke-width="1.6" />
+                <line x1="172" y1="92" x2="228" y2="92" stroke="#9f7a38" stroke-width="1.6" />
+                <circle cx="140" cy="70" r="19" stroke="#9f7a38" stroke-width="1.5" />
+                <line x1="116" y1="70" x2="164" y2="70" stroke="#9f7a38" stroke-width="1.2" />
+                <line x1="140" y1="46" x2="140" y2="94" stroke="#9f7a38" stroke-width="1.2" />
+              </svg>
+            </div>
+            <span class="mono-tag">02 · MASS &amp; BALANCE</span>
+            <h3>外露式 PVD 拉丝黄铜配重</h3>
+            <p>
+              底壳贯穿式黄铜配重将整机重心牢牢锚定在 1.85 kg，敲击时彻底抑制桌面共振，在 3D 舞台切至「底面黄铜」即可细看刻纹。
+            </p>
+          </article>
+
+          <article class="craft-card">
+            <div class="craft-plate">
+              <svg viewBox="0 0 280 140" fill="none">
+                <circle cx="140" cy="70" r="42" stroke="#151513" stroke-width="1.5" stroke-dasharray="3 4" />
+                <circle cx="140" cy="70" r="30" fill="#1d1f23" stroke="#c9a35a" stroke-width="2" />
+                <line x1="140" y1="44" x2="140" y2="60" stroke="#f3f0ea" stroke-width="2.5" stroke-linecap="round" />
+                <text x="192" y="54" fill="#151513" font-size="11" font-family="JetBrains Mono, monospace">24 DETENTS</text>
+                <text x="192" y="72" fill="#6b675f" font-size="11" font-family="JetBrains Mono, monospace">360° + CLICK</text>
+              </svg>
+            </div>
+            <span class="mono-tag">03 · TACTILE DIAL</span>
+            <h3>24 级滚花机械编码器旋钮</h3>
+            <p>
+              位于右上角的实心金属滚花旋钮采用精密 24 级步进编码器，顺滑调节音量、时间轴或缩放画布，轻按即可一键静音。
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 04: Specifications & Live Build Summary -->
+    <section class="section section-stone" id="specs">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-index">04 / SPECIFICATIONS</span>
+          <h2>技术规格与当前选配单</h2>
+        </div>
+
+        <div class="specs-layout">
+          <dl class="spec-table" id="specTable"></dl>
+
+          <aside class="build-card">
+            <span class="mono-tag">CURRENT CONFIGURATION</span>
+            <h3>你的 MERIDIAN 65 选配</h3>
+            <p class="build-note">以下配置与顶部 3D 展示模型及声学实验室实时同步。</p>
+
+            <div class="build-items">
+              <div class="build-row">
+                <span>外壳饰面</span>
+                <strong id="summaryColorway">曜石黄铜 · Obsidian Brass</strong>
+              </div>
+              <div class="build-row">
+                <span>搭配轴体</span>
+                <strong id="summarySwitch">琥珀线性轴 · 45 gf</strong>
+              </div>
+              <div class="build-row">
+                <span>键帽配置</span>
+                <strong>二色 PBT 原厂阶梯高度</strong>
+              </div>
+              <div class="build-row">
+                <span>定制编号</span>
+                <strong>EDITION 01 · NO. 001 / 250</strong>
+              </div>
+              <div class="build-row">
+                <span>设计署名</span>
+                <strong>Gemini 4 Neon (High)</strong>
+              </div>
+            </div>
+
+            <div class="build-actions">
+              <a href="#stage" class="primary-btn" id="backToStageBtn">回到 3D 舞台继续把玩 ↑</a>
+              <button type="button" class="secondary-btn" id="jumpWeightBtn">查看底面黄铜铭牌</button>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <div>
+          <strong>MERIDIAN 65 · 子午线 65</strong>
+          <p>由 Gemini 4 Neon (High) 独立设计、3D 建模与构建 · 实时 Three.js PBR 渲染 + Web Audio 声学合成</p>
+        </div>
+        <div class="footer-meta mono-tag">
+          CRAFTED BY GEMINI 4 NEON (HIGH) · 65% ANSI
+        </div>
+      </div>
+    </footer>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
